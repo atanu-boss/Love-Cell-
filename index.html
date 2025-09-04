@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Cell - Love Calculator</title>
+  <style>
+    :root {
+      --bg-light: #f5f7fa;
+      --bg-dark: #202636;
+      --color-light: #222;
+      --color-dark: #fff;
+      --accent: #e94057;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 1.5em;
+      background: var(--bg-light);
+      color: var(--color-light);
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background: var(--bg-dark);
+      color: var(--color-dark);
+    }
+    .container {
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 2em 1em;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 15px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+    }
+    .dark-mode .container {
+      background: rgba(32, 38, 54, 0.97);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.19);
+    }
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      font-size: 2.4em;
+      letter-spacing: 2px;
+      margin-bottom: 0.7em;
+    }
+    label {
+      display: block;
+      font-size: 1.3em;
+      margin: 1em 0 0.3em 0.2em;
+    }
+    input[type='text'] {
+      width: 98%;
+      padding: 0.6em;
+      font-size: 1.15em;
+      border-radius: 7px;
+      border: 1px solid #bbb;
+      margin-bottom: 1em;
+    }
+    .calculate-btn {
+      display: block;
+      width: 100%;
+      padding: 1em 0;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.3em;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 1.3em;
+      transition: background 0.2s;
+    }
+    .calculate-btn:active {
+      background: #d22a47;
+    }
+    .result {
+      margin-top: 2em;
+      padding: 1em;
+      border-radius: 8px;
+      background: #fff0f7;
+      color: var(--accent);
+      font-size: 1.2em;
+      text-align: center;
+    }
+    .dark-mode .result {
+      background: #2b2130;
+      color: #ff6990;
+    }
+    .toggle-dark {
+      position: fixed;
+      top: 22px;
+      right: 26px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.8em 1.2em;
+      border-radius: 100px;
+      font-size: 1.1em;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(80, 70, 120, 0.16);
+    }
+    /* Responsive */
+    @media (max-width: 720px) {
+      .container {
+        margin: 24px auto;
+        padding: 1em 0.2em;
+      }
+      h1 {
+        font-size: 2em;
+      }
+      body {
+        font-size: 1.2em;
+      }
+    }
+    /* Banner Ads style */
+    .banner-ad {
+      width: 100%;
+      min-height: 90px;
+      margin-bottom: 1.7em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: #26c;
+      font-size: 1.15em;
+      box-shadow: 0 2px 8px rgba(74, 117, 199, 0.06);
+    }
+    .dark-mode .banner-ad {
+      background: #021b3f;
+      color: #7ec3eb;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-dark" onclick="toggleDarkMode()">🌚 Dark Mode</button>
+  <div class="container">
+    <!-- Top PropellerAds Banner -->
+    <div class="banner-ad" id="propeller-top-ad">
+      <!-- PropellerAds will load here -->
+    </div>
+
+    <h1>Love Cell</h1>
+    <label for="userName">Your Name</label>
+    <input type="text" id="userName" maxlength="32" placeholder="Write your name" />
+    <label for="loverName">Lover's/Fiancee's Name</label>
+    <input
+      type="text"
+      id="loverName"
+      maxlength="32"
+      placeholder="Write your lover's name"
+    />
+
+    <!-- Middle PropellerAds Banner -->
+    <div class="banner-ad" id="propeller-middle-ad"></div>
+
+    <button class="calculate-btn" onclick="calculateLove()">Calculate ❤️</button>
+    <div id="resultBox" class="result" style="display: none"></div>
+
+    <!-- Bottom PropellerAds Banner -->
+    <div class="banner-ad" id="propeller-bottom-ad"></div>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      let btn = document.querySelector(".toggle-dark");
+      btn.textContent = document.body.classList.contains("dark-mode")
+        ? "🌞 Light Mode"
+        : "🌚 Dark Mode";
+    }
+
+    // Love calculation logic
+    function calculateLove() {
+      let your = document.getElementById("userName").value.trim();
+      let lover = document.getElementById("loverName").value.trim();
+      let resultBox = document.getElementById("resultBox");
+      if (!your || !lover) {
+        resultBox.style.display = "block";
+        resultBox.textContent = "Please enter both names.";
+        return;
+      }
+      let base = (your.length * lover.length) % 100;
+      let hash = 0;
+      for (let i = 0; i < your.length; i++) hash += your.charCodeAt(i);
+      for (let i = 0; i < lover.length; i++) hash += lover.charCodeAt(i);
+      let lovePercent = (base + hash) % 101;
+      let marriageAge = 18 + ((hash % 17) + (base % 5));
+      let boyPercent = Math.min(100, Math.abs(your.length * 9 - lover.length * 4 + 51));
+      let girlPercent = Math.min(
+        100,
+        Math.abs(lover.length * 10 - your.length * 3 + 39)
+      );
+      let overallPercent = Math.round((lovePercent + boyPercent + girlPercent) / 3);
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `<strong>😻 Love Percentage:</strong> <span style="font-size:2em;">${lovePercent} %</span><br><br>
+        <strong>🎂 Marriage Age:</strong> <span>${marriageAge} years</span><br><br>
+        <strong>🚹 ${your} Score:</strong> ${boyPercent} % <br>
+        <strong>🚺 ${lover} Score:</strong> ${girlPercent} % <br><br>
+        <strong>💘 Overall Relationship:</strong> <span style="font-size:1.3em;">${overallPercent} %</span>`;
+    }
+  </script>
+
+  <!-- PropellerAds Scripts -->
+  <script src="https://cdn.propellerads.com/load.js" async></script>
+  <script>
+    // Load PropellerAds for top, middle, bottom banners
+    window.onload = () => {
+      try {
+        // PropellerAds auto will place ads in the divs with data-publisher, data-id replaced by your actual propeller publisher info
+        ["propeller-top-ad", "propeller-middle-ad", "propeller-bottom-ad"].forEach(
+          (id) => {
+            const adDiv = document.getElementById(id);
+            if (adDiv) {
+              // Insert PropellerAds code snippet dynamically
+              adDiv.innerHTML = `<ins class="propellerads" data-publisher="YOUR_PUBLISHER_ID" data-id="YOUR_AD_ZONE_ID" style="display:block; height:90px;"></ins>`;
+            }
+          }
+        );
+      } catch (e) {
+        console.warn("PropellerAds script error:", e);
+      }
+    };
+  </script>
+</body>
+</html>
